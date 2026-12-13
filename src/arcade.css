@@ -1,0 +1,380 @@
+html:has(dialog.arcade[open]) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+body:has(dialog.arcade[open]) #root * {
+  animation-play-state: paused !important;
+}
+dialog.arcade {
+  --ink: #fff;
+  --orange: #ff6d2a;
+  --paper: #051025;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background:
+    linear-gradient(90deg, #01071359, transparent),
+    url(/horizon.webp) 68% center/cover,
+    #02060e;
+  color: #fff;
+  border-radius: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.arcade[open] {
+  animation: liftoff 0.8s cubic-bezier(0.5, 0.08, 0.13, 1) both;
+}
+.arcade::backdrop {
+  background: #0006;
+  backdrop-filter: blur(4px);
+}
+@keyframes liftoff {
+  from {
+    clip-path: circle(0 at 78% 61%);
+  }
+  to {
+    clip-path: circle(125% at 78% 61%);
+  }
+}
+.flight-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none !important;
+}
+.status,
+.run-label,
+.score,
+.arcade-controls,
+.arcade-controls button {
+  display: flex;
+  align-items: center;
+}
+.status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  justify-content: space-between;
+  padding: clamp(15px, 3.7vh, 40px) clamp(22px, 4vw, 88px);
+  gap: 12px;
+  pointer-events: none;
+}
+.status > * {
+  flex: 1;
+}
+.run-label {
+  font: 650 1.27rem Space;
+  letter-spacing: -0.06em;
+  gap: 15px;
+}
+.game-emblem {
+  width: 43px;
+}
+.score {
+  justify-content: center;
+  gap: 7px;
+  font: 500 1.125rem Mono;
+  white-space: nowrap;
+}
+.score span {
+  opacity: 0.6;
+}
+.score b {
+  width: 1px;
+  height: 22px;
+  background: #ffffff4f;
+  margin: 0 10px;
+}
+.arcade-controls {
+  justify-content: flex-end;
+  gap: 12px;
+}
+.arcade-controls button {
+  width: 46px;
+  height: 46px;
+  background: #ffffff0d;
+  backdrop-filter: blur(12px);
+  border-radius: 50%;
+  border: 1px solid #ffffff48;
+  color: white;
+  pointer-events: auto;
+  transition: background 0.25s;
+}
+.arcade-controls button:hover {
+  background: #ffffff28;
+}
+.arcade-screen {
+  position: absolute;
+  top: 50%;
+  left: 9%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  animation: rise 0.66s 0.17s both;
+}
+.arcade-screen.centered {
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 30px 12px;
+  background: radial-gradient(ellipse, #02051685, transparent 69%);
+  animation-delay: 0s;
+}
+.centered .actions {
+  justify-content: center;
+}
+.arcade-screen h2 {
+  font-size: clamp(5rem, min(9.2vw, 18vh), 11rem);
+  line-height: 0.98;
+  letter-spacing: -0.084em;
+  transform: skewX(-9deg);
+  margin: 0 0 32px -0.02em;
+}
+.arcade-screen.centered h2 {
+  font-size: clamp(3.25rem, 7.2vw, 8.6rem);
+  margin-top: 16px;
+}
+.arcade-screen h2 em {
+  color: var(--orange);
+  font-style: normal;
+}
+.arcade-screen p {
+  color: #e7ebf3;
+  font-size: clamp(1.04rem, 1.56vw, 1.62rem);
+  line-height: 1.53;
+  letter-spacing: -0.025em;
+}
+.arcade-screen .pill {
+  pointer-events: auto;
+  min-width: 174px;
+}
+.arcade-screen .pill.primary {
+  background: var(--orange);
+}
+.arcade-screen .pill.primary:hover {
+  background: #ff8a47;
+  box-shadow: 0 3px 38px #ff7d414d;
+}
+.run-kicker,
+.best,
+.ready {
+  font: 500 0.89rem Mono;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.run-kicker {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 28px 0.5em;
+}
+.run-kicker span {
+  background: var(--orange);
+  height: 3px;
+  width: 32px;
+}
+.best {
+  display: inline-block;
+  color: #ffb674;
+  margin-top: 22px;
+  letter-spacing: 0.055em;
+}
+.ready {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: ready 1s both;
+  pointer-events: none;
+  font-size: clamp(1rem, 2.5vw, 2.75rem);
+}
+@keyframes ready {
+  0% {
+    opacity: 0.2;
+    scale: 0.7;
+  }
+  40% {
+    opacity: 1;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    scale: 1.16;
+  }
+}
+.instructions {
+  position: absolute;
+  bottom: 5%;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  font-size: 0.93rem;
+  font-weight: 550;
+  color: #e4e6eb;
+}
+.instructions kbd {
+  font: 500 0.92rem Mono;
+  border-radius: 5px;
+  padding: 3px 7px;
+  background: #11131d66;
+  border: 1px solid #ffffff36;
+  margin-inline: 2px;
+  color: white;
+}
+.instructions span span {
+  margin: 0 9px;
+}
+.swipes {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 600px) {
+  .keys {
+    display: none;
+  }
+  .swipes {
+    display: inline;
+  }
+}
+@media (max-width: 740px) {
+  .arcade-controls {
+    gap: 6px;
+  }
+  .arcade-controls button {
+    width: 37px;
+    height: 37px;
+  }
+  .status {
+    gap: 5px;
+    padding-inline: 16px;
+  }
+  .status > * {
+    flex: 0 0 auto;
+  }
+  .run-label > span + span {
+    display: none;
+  }
+  .game-emblem {
+    width: 35px;
+  }
+  .score {
+    font-size: 1rem;
+    gap: 5px;
+  }
+  .score svg {
+    width: 16px;
+  }
+  .score b {
+    margin: 0 4px;
+  }
+  .instructions {
+    bottom: 4%;
+    font-size: 0.87rem;
+  }
+}
+@media (max-width: 740px) and (min-height: 541px) {
+  dialog.arcade {
+    background-position: 82% center;
+  }
+  dialog.arcade:has(.arcade-screen) {
+    background-image:
+      linear-gradient(180deg, transparent 20%, #04091ba6 47%, #04091bae 73%, transparent), url(/horizon.webp);
+  }
+  .arcade-screen:not(.centered) {
+    left: 0;
+    right: 0;
+    top: 62%;
+    text-align: center;
+  }
+  .run-kicker {
+    justify-content: center;
+    font-size: 0.75rem;
+    margin: 0 auto 14px;
+  }
+  .run-kicker span {
+    display: none;
+  }
+  .arcade-screen h2 {
+    font-size: 16vw;
+    margin-bottom: 22px;
+  }
+  .arcade-screen .actions {
+    justify-content: center;
+    margin-top: 25px;
+  }
+  .arcade-screen .pill {
+    min-width: 128px;
+  }
+  .arcade-screen p {
+    text-shadow: 0 1px 8px #000;
+  }
+  .arcade-screen.centered h2 {
+    font-size: 11vw;
+  }
+}
+@media (max-height: 540px) {
+  .status {
+    padding-block: 11px;
+  }
+  .arcade-controls button {
+    width: 36px;
+    height: 36px;
+  }
+  .instructions {
+    bottom: 4%;
+    font-size: 0.8rem;
+  }
+  .run-kicker,
+  .best {
+    display: none;
+  }
+  .arcade-screen h2,
+  .arcade-screen.centered h2 {
+    font-size: clamp(40px, 8vw, 76px);
+    margin: 0 0 12px;
+  }
+  .arcade-screen p {
+    font-size: 1rem;
+  }
+  .arcade-screen .actions {
+    margin-top: 14px;
+    justify-content: flex-start;
+  }
+  .arcade-screen.centered .actions {
+    justify-content: center;
+  }
+  .arcade-screen .pill {
+    min-height: 43px;
+  }
+  .arcade-screen.centered > svg {
+    height: 34px;
+  }
+}
+@media (max-width: 355px) {
+  .status {
+    padding-inline: 11px;
+  }
+  .score {
+    font-size: 0.88rem;
+    gap: 3px;
+  }
+  .arcade-controls button {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade[open],
+  .arcade-screen,
+  .ready {
+    animation: none;
+  }
+}
