@@ -3,8 +3,54 @@ import { Headphones, VolumeX, Play, Pause, SkipForward, X } from "lucide-react";
 import ElasticSlider from "./bits/ElasticSlider";
 
 const tracks = [
-  { name: "Liftoff", style: "Dance", bpm: 124, file: "/audio/liftoff.mp3" },
-  { name: "Punjab Bounce", style: "Punjabi pop", bpm: 108, file: "/audio/punjab-bounce.mp3" },
+  {
+    name: "Liftoff",
+    style: "Dance",
+    bpm: 124,
+    file: "/audio/liftoff.mp3"
+  },
+  {
+    name: "Punjab Bounce",
+    style: "Punjabi Pop",
+    bpm: 108,
+    file: "/audio/punjab-bounce.mp3"
+  },
+  {
+    name: "Monsoon Drive",
+    style: "Chill",
+    bpm: 100,
+    file: "/audio/monsoon-drive.mp3"
+  },
+  {
+    name: "Orbit Funk",
+    style: "Funk",
+    bpm: 112,
+    file: "/audio/orbit-funk.mp3"
+  },
+  {
+    name: "Ambient Showreel",
+    style: "Cinematic",
+    bpm: 90,
+    file: "/audio/331music-ambient-epic-showreel-background-608877.mp3"
+  },
+  {
+    name: "Midnight Daydreams",
+    style: "Dreamy",
+    bpm: 95,
+    file: "/audio/dpstudiomusic-midnight-daydreams-250159.mp3"
+  },
+  {
+    name: "Portfolio Harmony",
+    style: "Ambient",
+    bpm: 88,
+    file: "/audio/sounddelicious-portfolio-harmony-221983.mp3"
+  },
+  {
+    name: "The Mountain",
+    style: "Cinematic",
+    bpm: 96,
+    file: "/audio/the_mountain-investor-184161.mp3"
+  }
 ];
 
 // The arcade and UI sounds share the volume of the music player.
